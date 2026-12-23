@@ -1,4 +1,3 @@
-LIBRARY	libtheora
 EXPORTS
 	theora_version_string
 	theora_version_number

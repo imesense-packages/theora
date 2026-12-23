@@ -1,0 +1,17 @@
+if(NOT DEFINED PERL_EXECUTABLE OR NOT DEFINED ARM2GNU_SCRIPT
+   OR NOT DEFINED INPUT_FILE OR NOT DEFINED OUTPUT_FILE)
+    message(FATAL_ERROR "RunArm2Gnu.cmake requires PERL_EXECUTABLE, ARM2GNU_SCRIPT, INPUT_FILE and OUTPUT_FILE")
+endif()
+
+execute_process(
+    COMMAND "${PERL_EXECUTABLE}" "${ARM2GNU_SCRIPT}"
+    INPUT_FILE "${INPUT_FILE}"
+    OUTPUT_FILE "${OUTPUT_FILE}"
+    RESULT_VARIABLE _result
+    ERROR_VARIABLE _error
+)
+
+if(NOT _result EQUAL 0)
+    file(REMOVE "${OUTPUT_FILE}")
+    message(FATAL_ERROR "arm2gnu.pl failed: ${_error}")
+endif()

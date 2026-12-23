@@ -1,0 +1,42 @@
+@PACKAGE_INIT@
+
+if(@THEORA_FRAMEWORK_BUILD@)
+set(Theora_INCLUDE_DIR "@PACKAGE_CMAKE_INSTALL_FULL_LIBDIR@/Theora.framework/Headers")
+set(THEORA_INCLUDE_DIR "@PACKAGE_CMAKE_INSTALL_FULL_LIBDIR@/Theora.framework/Headers")
+set(Theora_INCLUDE_DIRS "@PACKAGE_CMAKE_INSTALL_FULL_LIBDIR@/Theora.framework/Headers")
+set(THEORA_INCLUDE_DIRS "@PACKAGE_CMAKE_INSTALL_FULL_LIBDIR@/Theora.framework/Headers")
+else()
+set(Theora_INCLUDE_DIR "@PACKAGE_CMAKE_INSTALL_FULL_INCLUDEDIR@")
+set(THEORA_INCLUDE_DIR "@PACKAGE_CMAKE_INSTALL_FULL_INCLUDEDIR@")
+set(Theora_INCLUDE_DIRS "@PACKAGE_CMAKE_INSTALL_FULL_INCLUDEDIR@")
+set(THEORA_INCLUDE_DIRS "@PACKAGE_CMAKE_INSTALL_FULL_INCLUDEDIR@")
+endif()
+
+include(CMakeFindDependencyMacro)
+find_dependency(Ogg @THEORA_LIBOGG_REQ_VERSION@ REQUIRED)
+
+include("${CMAKE_CURRENT_LIST_DIR}/TheoraTargets.cmake")
+
+set(Theora_LIBRARY Theora::theora)
+set(THEORA_LIBRARY Theora::theora)
+set(Theora_LIBRARIES Theora::theora)
+set(THEORA_LIBRARIES Theora::theora)
+
+set(Theora_Theora_FOUND 1)
+set(Theora_Dec_FOUND 0)
+set(Theora_Enc_FOUND 0)
+
+if(TARGET Theora::theoradec)
+    set(Theora_Dec_FOUND TRUE)
+    set(Theora_DECODER_LIBRARY Theora::theoradec)
+    set(THEORA_DECODER_LIBRARY Theora::theoradec)
+endif()
+if(TARGET Theora::theoraenc)
+    set(Theora_Enc_FOUND TRUE)
+    set(Theora_ENCODER_LIBRARY Theora::theoraenc)
+    set(THEORA_ENCODER_LIBRARY Theora::theoraenc)
+endif()
+
+set(Theora_FOUND TRUE)
+set(THEORA_FOUND 1)
+check_required_components(Theora Dec Enc)

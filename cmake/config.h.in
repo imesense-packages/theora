@@ -1,0 +1,19 @@
+#ifndef THEORA_CONFIG_H
+#define THEORA_CONFIG_H
+
+#cmakedefine THEORA_DISABLE_ENCODE 1
+#cmakedefine OC_X86_ASM 1
+#cmakedefine OC_X86_64_ASM 1
+#cmakedefine OC_ARM_ASM 1
+#cmakedefine OC_ARM_ASM_EDSP 1
+#cmakedefine OC_ARM_ASM_MEDIA 1
+#cmakedefine OC_ARM_ASM_NEON 1
+#cmakedefine OC_C64X_ASM 1
+#cmakedefine HAVE_CAIRO 1
+#cmakedefine HAVE_MEMORY_CONSTRAINT 1
+#cmakedefine OP_HAVE_CLOCK_GETTIME 1
+#cmakedefine HAVE_GETOPT_LONG 1
+#cmakedefine HAVE_STRING_H 1
+#cmakedefine HAVE_LIBINTL_H 1
+
+#endif
