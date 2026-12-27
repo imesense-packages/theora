@@ -53,6 +53,8 @@
 #include <fcntl.h>
 #include <io.h>
 
+/* The UCRT provides rint() since Visual Studio 2013 (_MSC_VER >= 1800). */
+#if defined(_MSC_VER) && _MSC_VER < 1800
 static double rint(double x)
 {
   if (x < 0.0)
@@ -60,6 +62,7 @@ static double rint(double x)
   else
     return (double)(int)(x + 0.5);
 }
+#endif
 #endif
 
 #if defined(OC_COLLECT_METRICS)
