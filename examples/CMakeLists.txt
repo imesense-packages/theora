@@ -43,27 +43,44 @@ target_link_libraries(dump_psnr PRIVATE theoradec Ogg::ogg)
 theora_add_example(libtheora_info libtheora_info.c)
 target_link_libraries(libtheora_info PRIVATE theoraenc theoradec Ogg::ogg)
 
-# Vorbis >= 1.0.1: pkg-config first (configure.ac's PKG_CHECK_MODULES),
-# then the XIPH_PATH_VORBIS fallback.
-find_package(PkgConfig QUIET)
+# Vorbis >= 1.0.1: installed CMake package first, then pkg-config
+# (configure.ac's PKG_CHECK_MODULES), then the XIPH_PATH_VORBIS fallback.
+find_package(Vorbis 1.0.1 CONFIG QUIET)
 set(THEORA_HAVE_VORBIS FALSE)
 set(THEORA_VORBIS_TARGET "")
 set(THEORA_VORBISENC_TARGET "")
-if(PkgConfig_FOUND)
-    pkg_check_modules(VORBIS QUIET IMPORTED_TARGET "vorbis>=1.0.1")
-    if(TARGET PkgConfig::VORBIS)
-        set(THEORA_HAVE_VORBIS TRUE)
-        set(THEORA_VORBIS_TARGET PkgConfig::VORBIS)
-        pkg_check_modules(VORBISENC QUIET IMPORTED_TARGET vorbisenc)
-        if(TARGET PkgConfig::VORBISENC)
-            set(THEORA_VORBISENC_TARGET PkgConfig::VORBISENC)
+if(TARGET Vorbis::vorbis)
+    set(THEORA_HAVE_VORBIS TRUE)
+    set(THEORA_VORBIS_TARGET Vorbis::vorbis)
+    if(TARGET Vorbis::vorbisenc)
+        set(THEORA_VORBISENC_TARGET Vorbis::vorbisenc)
+    endif()
+endif()
+
+if(NOT THEORA_HAVE_VORBIS)
+    find_package(PkgConfig QUIET)
+    if(PkgConfig_FOUND)
+        pkg_check_modules(VORBIS QUIET IMPORTED_TARGET "vorbis>=1.0.1")
+        if(TARGET PkgConfig::VORBIS)
+            set(THEORA_HAVE_VORBIS TRUE)
+            set(THEORA_VORBIS_TARGET PkgConfig::VORBIS)
+            pkg_check_modules(VORBISENC QUIET IMPORTED_TARGET vorbisenc)
+            if(TARGET PkgConfig::VORBISENC)
+                set(THEORA_VORBISENC_TARGET PkgConfig::VORBISENC)
+            endif()
         endif()
     endif()
 endif()
 
 if(NOT THEORA_HAVE_VORBIS)
-    find_path(VORBIS_INCLUDE_DIR NAMES vorbis/codec.h)
-    find_library(VORBIS_LIBRARY NAMES vorbis)
+    find_path(VORBIS_INCLUDE_DIR NAMES vorbis/codec.h
+        HINTS ${Vorbis_ROOT}
+        PATH_SUFFIXES include
+    )
+    find_library(VORBIS_LIBRARY NAMES vorbis
+        HINTS ${Vorbis_ROOT}
+        PATH_SUFFIXES lib
+    )
     if(VORBIS_INCLUDE_DIR AND VORBIS_LIBRARY)
         # Verify the API added in 1.0rc3, like XIPH_PATH_VORBIS does.
         set(CMAKE_REQUIRED_INCLUDES "${VORBIS_INCLUDE_DIR}")
@@ -91,7 +108,10 @@ if(NOT THEORA_HAVE_VORBIS)
             target_include_directories(theora_vorbis INTERFACE "${VORBIS_INCLUDE_DIR}")
             target_link_libraries(theora_vorbis INTERFACE "${VORBIS_LIBRARY}" Ogg::ogg)
             set(THEORA_VORBIS_TARGET theora_vorbis)
-            find_library(VORBISENC_LIBRARY NAMES vorbisenc)
+            find_library(VORBISENC_LIBRARY NAMES vorbisenc
+                HINTS ${Vorbis_ROOT}
+                PATH_SUFFIXES lib
+            )
             if(VORBISENC_LIBRARY)
                 set(THEORA_VORBISENC_TARGET "${VORBISENC_LIBRARY}")
             endif()
@@ -100,7 +120,10 @@ if(NOT THEORA_HAVE_VORBIS)
 endif()
 
 if(THEORA_HAVE_VORBIS AND NOT THEORA_VORBISENC_TARGET)
-    find_library(VORBISENC_LIBRARY NAMES vorbisenc)
+    find_library(VORBISENC_LIBRARY NAMES vorbisenc
+        HINTS ${Vorbis_ROOT}
+        PATH_SUFFIXES lib
+    )
     if(VORBISENC_LIBRARY)
         set(THEORA_VORBISENC_TARGET "${VORBISENC_LIBRARY}")
     endif()
