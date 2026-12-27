@@ -53,3 +53,5 @@ _th_encode_flushheader
 _th_encode_packetout
 _th_encode_ycbcr_in
 _th_encode_free
+_TH_VP31_QUANT_INFO
+_TH_VP31_HUFF_CODES
