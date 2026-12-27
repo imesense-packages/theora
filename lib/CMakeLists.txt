@@ -256,8 +256,8 @@ set(THEORA_SOURCES
 )
 
 if(WIN32)
-    list(APPEND THEORA_DECODER_SOURCES ../win32/xmingw32/libtheoradec-all.def)
-    list(APPEND THEORA_ENCODER_SOURCES ../win32/xmingw32/libtheoraenc-all.def)
+    list(APPEND THEORA_DECODER_SOURCES theoradec.def)
+    list(APPEND THEORA_ENCODER_SOURCES theoraenc.def)
     list(APPEND THEORA_SOURCES theora.def)
 endif()
 
