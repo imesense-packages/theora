@@ -217,21 +217,30 @@ if(THEORA_OGG_SOURCE_DIR)
         message(FATAL_ERROR "libogg source tree does not provide the Ogg::ogg target")
     endif()
 else()
-    find_package(Ogg ${THEORA_LIBOGG_REQ_VERSION} CONFIG QUIET)
+    find_package(Ogg ${THEORA_LIBOGG_REQ_VERSION} CONFIG)
     if(NOT TARGET Ogg::ogg)
-        find_package(Ogg ${THEORA_LIBOGG_REQ_VERSION} QUIET)
+        find_package(Ogg ${THEORA_LIBOGG_REQ_VERSION})
     endif()
     if(NOT TARGET Ogg::ogg)
         # Without pkg-config the Ogg version is unknown, so the versioned
         # search above fails; retry without a version and let the
         # oggpackB_read() check below verify the required API.
-        find_package(Ogg QUIET)
+        find_package(Ogg)
     endif()
     if(NOT TARGET Ogg::ogg)
         message(FATAL_ERROR
             "libogg ${THEORA_LIBOGG_REQ_VERSION} or newer not found "
             "(set Ogg_DIR, CMAKE_PREFIX_PATH, OGG_ROOT or THEORA_OGG_SOURCE_DIR)"
         )
+    endif()
+    if(Ogg_DIR)
+        # Config-mode find_package() is silent on success, so report the
+        # package like FindOgg.cmake's FPHSA does.
+        set(_ogg_found_version "")
+        if(Ogg_VERSION)
+            set(_ogg_found_version " (found version \"${Ogg_VERSION}\")")
+        endif()
+        message(STATUS "Found Ogg: ${Ogg_DIR}${_ogg_found_version}")
     endif()
 endif()
 

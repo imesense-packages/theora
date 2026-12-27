@@ -37,7 +37,7 @@ module where to look. On Apple platforms the module looks for
 
 if(OGG_INCLUDE_DIR)
   # Already in cache, be silent
-  set(OGG_FIND_QUIETLY TRUE)
+  set(Ogg_FIND_QUIETLY TRUE)
 endif()
 
 # On Apple platforms look for Ogg.framework when the caller builds a framework
